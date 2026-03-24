@@ -1,0 +1,446 @@
+Database logs (SQLAlchemy echo) for demo video on 2025-12-07.
+Actions shown in the video:
+- List tasks
+- Create task
+- Add note
+- Complete task
+- Delete task
+- Fetch & save quote
+
+2025-12-07 21:07:40,894 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2025-12-07 21:07:40,894 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-07 21:07:40,896 INFO sqlalchemy.engine.Engine select current_schema()
+2025-12-07 21:07:40,896 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-07 21:07:40,897 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2025-12-07 21:07:40,897 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-07 21:07:40,898 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:07:40,900 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:40,900 INFO sqlalchemy.engine.Engine [generated in 0.00012s] {'table_name': 'users', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:40,904 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:40,904 INFO sqlalchemy.engine.Engine [cached since 0.004076s ago] {'table_name': 'categories', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:40,905 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:40,905 INFO sqlalchemy.engine.Engine [cached since 0.004786s ago] {'table_name': 'tasks', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:40,905 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:40,905 INFO sqlalchemy.engine.Engine [cached since 0.005347s ago] {'table_name': 'task_notes', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:40,906 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:40,906 INFO sqlalchemy.engine.Engine [cached since 0.005783s ago] {'table_name': 'quotes', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:40,906 INFO sqlalchemy.engine.Engine COMMIT
+2025-12-07 21:07:40,913 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:07:40,914 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories) AS anon_1
+2025-12-07 21:07:40,915 INFO sqlalchemy.engine.Engine [generated in 0.00007s] {}
+2025-12-07 21:07:40,916 INFO sqlalchemy.engine.Engine ROLLBACK
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+Press CTRL+C to quit
+ * Restarting with stat
+2025-12-07 21:07:41,257 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2025-12-07 21:07:41,257 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-07 21:07:41,258 INFO sqlalchemy.engine.Engine select current_schema()
+2025-12-07 21:07:41,258 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-07 21:07:41,259 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2025-12-07 21:07:41,259 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-07 21:07:41,259 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:07:41,262 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:41,262 INFO sqlalchemy.engine.Engine [generated in 0.00010s] {'table_name': 'users', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:41,265 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:41,265 INFO sqlalchemy.engine.Engine [cached since 0.003707s ago] {'table_name': 'categories', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:41,266 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:41,266 INFO sqlalchemy.engine.Engine [cached since 0.004497s ago] {'table_name': 'tasks', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:41,267 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:41,267 INFO sqlalchemy.engine.Engine [cached since 0.005151s ago] {'table_name': 'task_notes', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:41,267 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-12-07 21:07:41,267 INFO sqlalchemy.engine.Engine [cached since 0.00587s ago] {'table_name': 'quotes', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-12-07 21:07:41,268 INFO sqlalchemy.engine.Engine COMMIT
+2025-12-07 21:07:41,274 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:07:41,276 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories) AS anon_1
+2025-12-07 21:07:41,276 INFO sqlalchemy.engine.Engine [generated in 0.00008s] {}
+2025-12-07 21:07:41,279 INFO sqlalchemy.engine.Engine ROLLBACK
+ * Debugger is active!
+ * Debugger PIN: 190-141-792
+2025-12-07 21:07:55,654 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:07:55,658 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:07:55,658 INFO sqlalchemy.engine.Engine [generated in 0.00084s] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:07:55,667 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.user_id = %(user_id_1)s ORDER BY tasks.due_date
+2025-12-07 21:07:55,667 INFO sqlalchemy.engine.Engine [generated in 0.00019s] {'user_id_1': 1}
+2025-12-07 21:07:55,672 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories ORDER BY categories.name
+2025-12-07 21:07:55,673 INFO sqlalchemy.engine.Engine [generated in 0.00023s] {}
+2025-12-07 21:07:55,686 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,686 INFO sqlalchemy.engine.Engine [generated in 0.00023s] {'param_1': 2}
+2025-12-07 21:07:55,690 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,691 INFO sqlalchemy.engine.Engine [cached since 0.004305s ago] {'param_1': 7}
+2025-12-07 21:07:55,692 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,692 INFO sqlalchemy.engine.Engine [cached since 0.005715s ago] {'param_1': 9}
+2025-12-07 21:07:55,693 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,693 INFO sqlalchemy.engine.Engine [cached since 0.006593s ago] {'param_1': 8}
+2025-12-07 21:07:55,693 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,693 INFO sqlalchemy.engine.Engine [cached since 0.007129s ago] {'param_1': 3}
+2025-12-07 21:07:55,694 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,694 INFO sqlalchemy.engine.Engine [cached since 0.00767s ago] {'param_1': 5}
+2025-12-07 21:07:55,695 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,695 INFO sqlalchemy.engine.Engine [cached since 0.008327s ago] {'param_1': 6}
+2025-12-07 21:07:55,695 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:07:55,695 INFO sqlalchemy.engine.Engine [cached since 0.008845s ago] {'param_1': 4}
+2025-12-07 21:07:55,697 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:07:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2025 21:07:55] "GET /favicon.ico HTTP/1.1" 404 -
+2025-12-07 21:08:16,790 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:08:16,791 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:08:16,791 INFO sqlalchemy.engine.Engine [cached since 21.13s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:08:16,792 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories ORDER BY categories.name
+2025-12-07 21:08:16,792 INFO sqlalchemy.engine.Engine [cached since 21.12s ago] {}
+2025-12-07 21:08:16,797 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:08:16] "GET /tasks/new HTTP/1.1" 200 -
+2025-12-07 21:09:08,842 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:09:08,842 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:09:08,842 INFO sqlalchemy.engine.Engine [cached since 73.19s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:09:08,844 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories ORDER BY categories.name
+2025-12-07 21:09:08,844 INFO sqlalchemy.engine.Engine [cached since 73.17s ago] {}
+2025-12-07 21:09:08,854 INFO sqlalchemy.engine.Engine INSERT INTO tasks (title, description, due_date, status, user_id, category_id) VALUES (%(title)s, %(description)s, %(due_date)s, %(status)s, %(user_id)s, %(category_id)s) RETURNING tasks.id
+2025-12-07 21:09:08,854 INFO sqlalchemy.engine.Engine [generated in 0.00035s] {'title': 'Meal prep for the week', 'description': 'plan simple lunches', 'due_date': datetime.date(2025, 12, 9), 'status': 'pending', 'user_id': 1, 'category_id': None}
+2025-12-07 21:09:08,873 INFO sqlalchemy.engine.Engine COMMIT
+127.0.0.1 - - [07/Dec/2025 21:09:08] "POST /tasks/new HTTP/1.1" 302 -
+2025-12-07 21:09:08,880 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:09:08,881 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:09:08,881 INFO sqlalchemy.engine.Engine [cached since 73.23s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:09:08,882 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.user_id = %(user_id_1)s ORDER BY tasks.due_date
+2025-12-07 21:09:08,882 INFO sqlalchemy.engine.Engine [cached since 73.22s ago] {'user_id_1': 1}
+2025-12-07 21:09:08,884 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories ORDER BY categories.name
+2025-12-07 21:09:08,884 INFO sqlalchemy.engine.Engine [cached since 73.21s ago] {}
+2025-12-07 21:09:08,885 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,885 INFO sqlalchemy.engine.Engine [cached since 73.2s ago] {'param_1': 2}
+2025-12-07 21:09:08,886 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,886 INFO sqlalchemy.engine.Engine [cached since 73.2s ago] {'param_1': 7}
+2025-12-07 21:09:08,887 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,887 INFO sqlalchemy.engine.Engine [cached since 73.2s ago] {'param_1': 11}
+2025-12-07 21:09:08,889 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,889 INFO sqlalchemy.engine.Engine [cached since 73.21s ago] {'param_1': 9}
+2025-12-07 21:09:08,890 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,890 INFO sqlalchemy.engine.Engine [cached since 73.21s ago] {'param_1': 8}
+2025-12-07 21:09:08,892 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,892 INFO sqlalchemy.engine.Engine [cached since 73.21s ago] {'param_1': 3}
+2025-12-07 21:09:08,893 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,893 INFO sqlalchemy.engine.Engine [cached since 73.21s ago] {'param_1': 6}
+2025-12-07 21:09:08,894 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,894 INFO sqlalchemy.engine.Engine [cached since 73.21s ago] {'param_1': 5}
+2025-12-07 21:09:08,895 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:08,895 INFO sqlalchemy.engine.Engine [cached since 73.21s ago] {'param_1': 4}
+2025-12-07 21:09:08,896 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:09:08] "GET / HTTP/1.1" 200 -
+2025-12-07 21:09:45,160 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:09:45,161 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.id = %(pk_1)s
+2025-12-07 21:09:45,162 INFO sqlalchemy.engine.Engine [generated in 0.00032s] {'pk_1': 11}
+2025-12-07 21:09:45,165 INFO sqlalchemy.engine.Engine INSERT INTO task_notes (content, created_at, task_id) VALUES (%(content)s, %(created_at)s, %(task_id)s) RETURNING task_notes.id
+2025-12-07 21:09:45,165 INFO sqlalchemy.engine.Engine [generated in 0.00047s] {'content': 'buy broccoli and chicken at store', 'created_at': datetime.datetime(2025, 12, 7, 21, 9, 45, 165156), 'task_id': 11}
+2025-12-07 21:09:45,171 INFO sqlalchemy.engine.Engine COMMIT
+127.0.0.1 - - [07/Dec/2025 21:09:45] "POST /tasks/11/notes/new HTTP/1.1" 302 -
+2025-12-07 21:09:45,176 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:09:45,176 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:09:45,177 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:09:45,178 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.user_id = %(user_id_1)s ORDER BY tasks.due_date
+2025-12-07 21:09:45,178 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'user_id_1': 1}
+2025-12-07 21:09:45,179 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories ORDER BY categories.name
+2025-12-07 21:09:45,179 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {}
+2025-12-07 21:09:45,180 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,181 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 2}
+2025-12-07 21:09:45,181 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,182 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 7}
+2025-12-07 21:09:45,182 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,183 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 11}
+2025-12-07 21:09:45,183 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,183 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 9}
+2025-12-07 21:09:45,184 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,184 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 8}
+2025-12-07 21:09:45,185 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,185 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 3}
+2025-12-07 21:09:45,185 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,185 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 6}
+2025-12-07 21:09:45,187 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,187 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 5}
+2025-12-07 21:09:45,188 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:09:45,188 INFO sqlalchemy.engine.Engine [cached since 109.5s ago] {'param_1': 4}
+2025-12-07 21:09:45,188 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:09:45] "GET / HTTP/1.1" 200 -
+2025-12-07 21:10:11,522 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:10:11,523 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.id = %(pk_1)s
+2025-12-07 21:10:11,523 INFO sqlalchemy.engine.Engine [cached since 26.36s ago] {'pk_1': 9}
+2025-12-07 21:10:11,526 INFO sqlalchemy.engine.Engine UPDATE tasks SET status=%(status)s WHERE tasks.id = %(tasks_id)s
+2025-12-07 21:10:11,526 INFO sqlalchemy.engine.Engine [generated in 0.00024s] {'status': 'complete', 'tasks_id': 9}
+2025-12-07 21:10:11,532 INFO sqlalchemy.engine.Engine COMMIT
+127.0.0.1 - - [07/Dec/2025 21:10:11] "GET /tasks/9/complete HTTP/1.1" 302 -
+2025-12-07 21:10:11,536 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:10:11,536 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:10:11,537 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:10:11,538 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.user_id = %(user_id_1)s ORDER BY tasks.due_date
+2025-12-07 21:10:11,538 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'user_id_1': 1}
+2025-12-07 21:10:11,539 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories ORDER BY categories.name
+2025-12-07 21:10:11,539 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {}
+2025-12-07 21:10:11,540 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,540 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 2}
+2025-12-07 21:10:11,541 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,541 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 7}
+2025-12-07 21:10:11,542 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,542 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 9}
+2025-12-07 21:10:11,543 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,543 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 11}
+2025-12-07 21:10:11,543 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,543 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 8}
+2025-12-07 21:10:11,544 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,544 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 3}
+2025-12-07 21:10:11,544 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,544 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 6}
+2025-12-07 21:10:11,545 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,545 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 5}
+2025-12-07 21:10:11,546 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:11,546 INFO sqlalchemy.engine.Engine [cached since 135.9s ago] {'param_1': 4}
+2025-12-07 21:10:11,547 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:10:11] "GET / HTTP/1.1" 200 -
+2025-12-07 21:10:27,340 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:10:27,341 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.id = %(pk_1)s
+2025-12-07 21:10:27,341 INFO sqlalchemy.engine.Engine [cached since 42.18s ago] {'pk_1': 11}
+2025-12-07 21:10:27,344 INFO sqlalchemy.engine.Engine DELETE FROM task_notes WHERE task_notes.task_id = %(task_id_1)s
+2025-12-07 21:10:27,344 INFO sqlalchemy.engine.Engine [generated in 0.00038s] {'task_id_1': 11}
+2025-12-07 21:10:27,349 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,349 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 11}
+2025-12-07 21:10:27,354 INFO sqlalchemy.engine.Engine DELETE FROM tasks WHERE tasks.id = %(id)s
+2025-12-07 21:10:27,354 INFO sqlalchemy.engine.Engine [generated in 0.00027s] {'id': 11}
+2025-12-07 21:10:27,356 INFO sqlalchemy.engine.Engine COMMIT
+127.0.0.1 - - [07/Dec/2025 21:10:27] "GET /tasks/11/delete HTTP/1.1" 302 -
+2025-12-07 21:10:27,361 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:10:27,361 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:10:27,361 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:10:27,363 INFO sqlalchemy.engine.Engine SELECT tasks.id AS tasks_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.due_date AS tasks_due_date, tasks.status AS tasks_status, tasks.user_id AS tasks_user_id, tasks.category_id AS tasks_category_id 
+FROM tasks 
+WHERE tasks.user_id = %(user_id_1)s ORDER BY tasks.due_date
+2025-12-07 21:10:27,363 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'user_id_1': 1}
+2025-12-07 21:10:27,364 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name 
+FROM categories ORDER BY categories.name
+2025-12-07 21:10:27,364 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {}
+2025-12-07 21:10:27,365 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,365 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 2}
+2025-12-07 21:10:27,366 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,366 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 7}
+2025-12-07 21:10:27,368 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,368 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 9}
+2025-12-07 21:10:27,370 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,370 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 8}
+2025-12-07 21:10:27,371 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,372 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 3}
+2025-12-07 21:10:27,373 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,373 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 5}
+2025-12-07 21:10:27,374 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,374 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 6}
+2025-12-07 21:10:27,375 INFO sqlalchemy.engine.Engine SELECT task_notes.id AS task_notes_id, task_notes.content AS task_notes_content, task_notes.created_at AS task_notes_created_at, task_notes.task_id AS task_notes_task_id 
+FROM task_notes 
+WHERE %(param_1)s = task_notes.task_id
+2025-12-07 21:10:27,375 INFO sqlalchemy.engine.Engine [cached since 151.7s ago] {'param_1': 4}
+2025-12-07 21:10:27,376 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:10:27] "GET / HTTP/1.1" 200 -
+2025-12-07 21:10:51,207 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:10:51,208 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:10:51,208 INFO sqlalchemy.engine.Engine [cached since 175.6s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:10:51,211 INFO sqlalchemy.engine.Engine SELECT quotes.id AS quotes_id, quotes.text AS quotes_text, quotes.author AS quotes_author, quotes.saved_at AS quotes_saved_at, quotes.user_id AS quotes_user_id 
+FROM quotes 
+WHERE quotes.user_id = %(user_id_1)s ORDER BY quotes.saved_at DESC
+2025-12-07 21:10:51,211 INFO sqlalchemy.engine.Engine [generated in 0.00042s] {'user_id_1': 1}
+2025-12-07 21:10:51,219 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:10:51] "GET /quotes HTTP/1.1" 200 -
+2025-12-07 21:11:13,961 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:11:13,962 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:11:13,962 INFO sqlalchemy.engine.Engine [cached since 198.3s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:11:14,451 INFO sqlalchemy.engine.Engine INSERT INTO quotes (text, author, saved_at, user_id) VALUES (%(text)s, %(author)s, %(saved_at)s, %(user_id)s) RETURNING quotes.id
+2025-12-07 21:11:14,451 INFO sqlalchemy.engine.Engine [generated in 0.00041s] {'text': 'This World Is Cruel And It s Also Very Beautiful', 'author': 'Mikasa', 'saved_at': datetime.datetime(2025, 12, 7, 21, 11, 14, 451330), 'user_id': 1}
+2025-12-07 21:11:14,455 INFO sqlalchemy.engine.Engine COMMIT
+127.0.0.1 - - [07/Dec/2025 21:11:14] "GET /quotes/fetch HTTP/1.1" 302 -
+2025-12-07 21:11:14,462 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:11:14,463 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:11:14,463 INFO sqlalchemy.engine.Engine [cached since 198.8s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:11:14,465 INFO sqlalchemy.engine.Engine SELECT quotes.id AS quotes_id, quotes.text AS quotes_text, quotes.author AS quotes_author, quotes.saved_at AS quotes_saved_at, quotes.user_id AS quotes_user_id 
+FROM quotes 
+WHERE quotes.user_id = %(user_id_1)s ORDER BY quotes.saved_at DESC
+2025-12-07 21:11:14,465 INFO sqlalchemy.engine.Engine [cached since 23.25s ago] {'user_id_1': 1}
+2025-12-07 21:11:14,467 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:11:14] "GET /quotes HTTP/1.1" 200 -
+2025-12-07 21:11:17,008 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:11:17,008 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:11:17,008 INFO sqlalchemy.engine.Engine [cached since 201.4s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:11:17,295 INFO sqlalchemy.engine.Engine INSERT INTO quotes (text, author, saved_at, user_id) VALUES (%(text)s, %(author)s, %(saved_at)s, %(user_id)s) RETURNING quotes.id
+2025-12-07 21:11:17,295 INFO sqlalchemy.engine.Engine [cached since 2.845s ago] {'text': 'Life shrinks or expands in proportion to one’s courage.', 'author': 'Anais Nin', 'saved_at': datetime.datetime(2025, 12, 7, 21, 11, 17, 295410), 'user_id': 1}
+2025-12-07 21:11:17,298 INFO sqlalchemy.engine.Engine COMMIT
+127.0.0.1 - - [07/Dec/2025 21:11:17] "GET /quotes/fetch HTTP/1.1" 302 -
+2025-12-07 21:11:17,304 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-07 21:11:17,304 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.password AS users_password 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2025-12-07 21:11:17,304 INFO sqlalchemy.engine.Engine [cached since 201.7s ago] {'email_1': 'demo@example.com', 'param_1': 1}
+2025-12-07 21:11:17,307 INFO sqlalchemy.engine.Engine SELECT quotes.id AS quotes_id, quotes.text AS quotes_text, quotes.author AS quotes_author, quotes.saved_at AS quotes_saved_at, quotes.user_id AS quotes_user_id 
+FROM quotes 
+WHERE quotes.user_id = %(user_id_1)s ORDER BY quotes.saved_at DESC
+2025-12-07 21:11:17,307 INFO sqlalchemy.engine.Engine [cached since 26.1s ago] {'user_id_1': 1}
+2025-12-07 21:11:17,308 INFO sqlalchemy.engine.Engine ROLLBACK
+127.0.0.1 - - [07/Dec/2025 21:11:17] "GET /quotes HTTP/1.1" 200 -

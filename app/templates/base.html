@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Task Manager</title>
+    </head>
+    <body>
+        <nav>
+            <a href = "{{url_for('main.list_tasks')}}"> Tasks</a> |
+            <a href = "{{url_for('main.show_quotes')}}">Quotes</a>
+        </nav>
+        <hr>
+        {% block content %}{% endblock %}
+    </body>
+</html>    

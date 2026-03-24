@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ user.name }}'s Tasks</h1>
+
+<a href="{{ url_for('main.create_task') }}">Create New Task</a>
+
+<ul>
+  {% for task in tasks %}
+    <li style="margin-bottom: 1em;">
+      <strong>{{ task.title }}</strong>
+      - {{ task.status }}
+      {% if task.is_overdue() %} (OVERDUE) {% endif %}
+
+
+      {% if task.description %}
+        <div>
+          <em>Description:</em> {{ task.description }}
+        </div>
+      {% endif %}
+
+      {% if task.notes %}
+        <div>
+          <em>Notes:</em>
+          <ul>
+            {% for note in task.notes %}
+              <li>
+                {{ note.content }}
+                <small>({{ note.created_at.strftime('%Y-%m-%d %H:%M') }})</small>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <form
+        action="{{ url_for('main.add_task_note', task_id=task.id) }}"
+        method="post"
+        style="margin-top: 0.5em;"
+      >
+        <input type="text" name="note" placeholder="Add a note" required>
+        <button type="submit">Save Note</button>
+      </form>
+      <a href="{{ url_for('main.complete_task', task_id=task.id) }}">Complete</a>
+      <a href="{{ url_for('main.delete_task', task_id=task.id) }}">Delete</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

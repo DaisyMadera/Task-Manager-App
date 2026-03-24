@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1> New Task</h1>
+
+<form method = "post">
+    <label>Title:
+        <input type = "text" name = "title">
+    </label><br>
+
+    <label>Description:<br>
+        <textarea name = "description"></textarea>
+    </label><br>
+
+    <label>Due date(YYYY-MM-DDTHH:MM):
+        <input type = "text" name = "due_date" placeholder = "2025-01-01T09:00">
+    </label><br>
+    
+    <labe>Category:
+        <select name = "categgory_id">
+            <option value = "" >(None)</option>
+            {% for c in categories %}
+                <option value = "{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </label><br>
+
+    <button type = "submit">Save</button>
+</form>
+{% endblock %}
